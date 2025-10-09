@@ -21,6 +21,10 @@ def create_number_list(start, end):
     """
     # TODO: Implement this function
     # Hint: Use range() and convert to list
+    list_numbers = [] 
+    for i in range(1,end+1):
+        list_numbers.append(i)
+    return list_numbers
     pass
 
 
@@ -40,6 +44,11 @@ def filter_even_numbers(numbers):
     """
     # TODO: Implement this function
     # You can use a loop or list comprehension
+    even_numbers_list = []
+    for i in range(len(numbers)):
+        if numbers[i]%2 == 0:
+            even_numbers_list.append(numbers[i])
+    return even_numbers_list
     pass
 
 
@@ -59,6 +68,10 @@ def square_numbers(numbers):
     """
     # TODO: Implement this function
     # Hint: Try a list comprehension!
+    squared_numbers_list = []
+    for i in range(len(numbers)):
+        squared_numbers_list.append(numbers[i]**2)
+    return squared_numbers_list
     pass
 
 
@@ -78,6 +91,9 @@ def find_max_min(numbers):
     """
     # TODO: Implement this function
     # You can use max() and min() built-in functions
+    max_value = max(numbers)
+    min_value = min(numbers)
+    return (max_value, min_value)
     pass
 
 
@@ -98,8 +114,11 @@ def remove_duplicates(items):
     # TODO: Implement this function
     # Hint: You can use a loop and check if item is already in result list
     # Or convert to set and back to list (but this doesn't preserve order)
-    pass
-
+    list_without_duplicates = []
+    for i in range(len(items)):
+        if items[i] not in list_without_duplicates:
+            list_without_duplicates.append(items[i])
+    return list_without_duplicates
 
 def merge_lists(list1, list2):
     """
@@ -121,6 +140,22 @@ def merge_lists(list1, list2):
     """
     # TODO: Implement this function
     # Hint: Use a loop with index, handle different lengths
+    merged = []
+    i, j = 0, 0
+
+    while i < len(list1) and j < len(list2):
+        if list1[i] < list2[j]:
+            merged.append(list1[i])
+            i += 1
+        else:
+            merged.append(list2[j])
+            j += 1
+
+    # Add remaining elements
+    merged.extend(list1[i:])
+    merged.extend(list2[j:])
+    
+    return merged
     pass
 
 
@@ -140,6 +175,10 @@ def list_statistics(numbers):
     """
     if not numbers:
         return None
+    
+    dict_statistics = {'sum': sum(numbers),'average' : round(sum(numbers)/len(numbers), 1), 'count': len(numbers), 
+    'max': max(numbers), 'min': min(numbers)}
+    return(dict_statistics)
 
     # TODO: Implement this function
     # Calculate and return a dictionary with the statistics
@@ -163,6 +202,10 @@ def chunk_list(items, chunk_size):
     """
     # TODO: Implement this function
     # Hint: Use list slicing in a loop
+    chunks = []
+    for i in range(0,len(items), chunk_size):
+        chunks.append(items[i:i + chunk_size])
+    return chunks
     pass
 
 
