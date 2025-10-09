@@ -23,6 +23,8 @@ def create_student_record(name, age, major, gpa):
     """
     # TODO: Implement this function
     # Return a dictionary with the provided information
+    dict_student_record = {'name' : name, 'age' : age, 'major': major, 'gpa' : gpa}
+    return dict_student_record
     pass
 
 
@@ -47,6 +49,10 @@ def get_value_safely(dictionary, key, default=None):
     """
     # TODO: Implement this function
     # Hint: Use the .get() method or check if key in dictionary
+    if key in dictionary:
+        return dictionary[key]
+    else:
+        return default
     pass
 
 
@@ -67,6 +73,10 @@ def merge_dictionaries(dict1, dict2):
     """
     # TODO: Implement this function
     # Create a new dictionary with items from both
+    dict_merge = {}
+    dict_merge = dict1.copy()
+    dict_merge.update(dict2)
+    return dict_merge
     pass
 
 
@@ -91,6 +101,14 @@ def count_word_frequency(text):
     # 2. Remove punctuation (you can use .replace() or import string)
     # 3. Split into words
     # 4. Count each word's frequency
+    frequency_dict = {}
+    texts = text.lower().replace("!", "").replace(",","").replace(".","").replace(";","").replace("?","").split()
+    for word in texts:
+        if word in frequency_dict:
+            frequency_dict[word] += 1
+        else:
+            frequency_dict[word] = 1
+    return frequency_dict
     pass
 
 
@@ -111,6 +129,10 @@ def invert_dictionary(dictionary):
     """
     # TODO: Implement this function
     # Create a new dictionary with values as keys and keys as values
+    inverted_dictionary = {}
+    for key, value in dictionary.items():
+        inverted_dictionary[value] = key
+    return inverted_dictionary
     pass
 
 
@@ -131,6 +153,11 @@ def filter_dictionary(dictionary, keys_to_keep):
     """
     # TODO: Implement this function
     # Loop through keys_to_keep and add them to result if they exist
+    filtered_dict = {}
+    for key in keys_to_keep:
+        if key in dictionary:
+            filtered_dict[key] = dictionary[key]
+    return filtered_dict
     pass
 
 
@@ -153,6 +180,11 @@ def group_by_first_letter(words):
     #   - Get first letter
     #   - Add word to the list for that letter
     # Hint: Use .setdefault() or check if key exists
+    dict = {}
+    for word in words:
+        first_letter = word[0]
+        dict.setdefault(first_letter, []).append(word)
+    return dict
     pass
 
 
@@ -178,6 +210,10 @@ def calculate_grades_average(students):
     # TODO: Implement this function
     # For each student, calculate average of their grades
     # Hint: sum(grades) / len(grades)
+    average_grades = {}
+    for student in students:
+        average_grades[student] = round(sum(students[student])/len(students[student]),2)
+    return average_grades
     pass
 
 
@@ -203,6 +239,13 @@ def nested_dict_access(data, keys):
     # TODO: Implement this function
     # Start with data, then traverse using each key
     # Return None if any key is missing
+    current = data
+    for key in keys:
+        if isinstance(current, dict) and key in current:
+            current = current[key]
+        else:
+            return None
+    return current
     pass
 
 
